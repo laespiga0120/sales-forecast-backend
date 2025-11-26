@@ -199,7 +199,7 @@ def create_features(input_row, store_info):
     
     merged['CompetitionDistance'] = np.log1p(merged['CompetitionDistance'].fillna(0))
     
-    merged.fillna(0, inplace=True)
+    merged = merged.fillna(0)
     
     # Ordenar columnas
     for col in MODEL_FEATURES:
