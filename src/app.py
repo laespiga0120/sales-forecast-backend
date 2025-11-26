@@ -31,6 +31,9 @@ dashboard_data = None
 
 # --- DEFINICIÓN DE MÉTRICAS (Necesario para cargar el Pickle) ---
 # Estas funciones deben existir antes de cargar el modelo porque pickle guarda la referencia
+import sys
+
+# 1. Asegúrate de que las funciones estén definidas (Ya las tienes, pero verifícalo)
 def rmspe(y, y_hat):
     y = np.array(y)
     y_hat = np.array(y_hat)
@@ -42,6 +45,13 @@ def rmspe_xg(yhat, y):
     y_true = np.expm1(y.get_label())
     y_pred = np.expm1(yhat)
     return 'rmspe', rmspe(y_true, y_pred) 
+
+# 2. EL TRUCO DE MAGIA (Monkey Patching) 🪄
+# Esto inyecta tus funciones dentro del módulo __main__ del sistema
+# para que pickle las encuentre donde espera.
+import __main__
+setattr(__main__, "rmspe", rmspe)
+setattr(__main__, "rmspe_xg", rmspe_xg)
 
 # --- CARGA DE RECURSOS AL INICIAR SERVIDOR ---
 print("--- INICIANDO SERVIDOR DE PRODUCCIÓN ---")
